@@ -4,13 +4,13 @@
 ## Linking Genius API
 > Genius API was used to retrieve the song's lyrics
 
-To link Genius API, I had to request a client access token by providing links to the project. This access token is stored in the "secrets" section of the project repository, and in the build.gradle.kts file. In that build config file, the line 'BuildConfig = true' was added. If this line is not included in the application's config settings, the application will not recognize the access token for use.
+To link Genius API, I had to request a client access token by providing links to the project. This access token is stored in the "secrets" section of the project repository, and in the build.gradle.kts file. In that build config file, the line `BuildConfig = true` was added. If this line is not included in the application's config settings, the application will not recognize the access token for use.
 
 After storing the access token, a new package called genius was created with a single Kotlin class file called GeniusApi.kt. The class holds a search function that takes in a string as a parameter called query. The function constructs a string called url for the search of the song, then creates an HTTP request using the access token, and returns the metadata of top search result of that url as a string.
 
 ## Handling the search
 > One issue I ran into with searching for a song was that initially only the title would be searched. Under this method, if a song shares the same name as a more popular song, the search will return the more popular of the two songs. This issue was solved by changing the call of the search function to:
-'GeniusApi.search("${music.title} ${music.artists}")'
+`GeniusApi.search("${music.title} ${music.artists}")`
 allowing us to narrow the search to the correct song. 
 
 ## Scraping the lyrics from the accessed metadata
@@ -20,4 +20,4 @@ allowing us to narrow the search to the correct song.
 >Lyrics formatting is handled in a new kotlin class file caleed LyricsFromatter.kt. It holds a function called makePretty, which takes in a string of raw lyrics, removes the initial "Contributors" header, replaces structural tags such as [verse] and [chorus], replacing them with bold, properly spaced text, and trims leading and trailing whitespace for final output. the formatted lyrics are returned as a string to the calling function.
 
 ## Displaying lyrics in app
->To display the lyrics in the app, I had to use coroutines to get the lyrics in the background while the song is being retrieved. A binding was set up for a lyricsTitleTextView and a lyricsBodyTextView. First the song is recognized by the app, opening the song's page. A music object is stored with all detected attributes of the detected song (initial app functionality). This data is used to call the GeniusApi.search() function, and storing that result in a variable called songLyricUrl. That variable is then passed into LyricsScraper.getLyricsFromGenius(); the result is stored in a variable called songLyric. Both the lyricsTitleTextView and the lyricsBodyTextView are set to visible and the lyricsBodyTextView attribute "text" is set to the variable songLyric.
+>To display the lyrics in the app, I had to use coroutines to get the lyrics in the background while the song is being retrieved. A binding was set up for a lyricsTitleTextView and a lyricsBodyTextView. First, the song is recognized by the app, opening the song's page. A music object is stored with all detected attributes of the detected song (initial app functionality). This data is used to call the GeniusApi.search() function, and store that result in a variable called songLyricUrl. That variable is then passed into LyricsScraper.getLyricsFromGenius(); the result is stored in a variable called songLyric. Both the lyricsTitleTextView and the lyricsBodyTextView are set to visible, and the lyricsBodyTextView attribute "text" is set to the variable songLyric.
