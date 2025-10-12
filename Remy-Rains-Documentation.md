@@ -4,7 +4,7 @@
 
 ## Searching Genius for "songsByArtist"
 > To get a list of songs by the recognized artist, I first had to create a new file called "GeniusService.kt" placed within the same folder as "GeniusApi.kt" to ensure it had access to GeniusAPI. This file contains a singular function called "getSongsByArtist" that:
-> 1. calls 'GeniusApi.search(artistName)' to search Genius for songs by that Artist. This will return a JSON file containing the raw data of the songs.
+> 1. Calls 'GeniusApi.search(artistName)' to search Genius for songs by that Artist. This will return a JSON file containing the raw data of the songs.
 > 2. Converts the JSON into objects Kotlin can actually read using GSON.
 > 3. Sends the list through a '.filter' to ensure each song is from the desired artist. This filter is not case sensitive.
 > 4. Uses '.map' to change the list from containing all data (i.e. Artist, Song, Album etc.) to only the song name.
