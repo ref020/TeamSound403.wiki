@@ -1,0 +1,20 @@
+# Task: To create a download button which downloads songs off of youtube onto the local device.
+
+## Creating the download button
+For this I pretty much copied the original code and xml for the youtube button, then edited as needed in the MusicActivity.kt and activity_music.xmlk files respectfully. I used google's website of open source icons and subbed that in for the icon drawable named "baseline_file_download_24.xml", then for the background of the button I just copied from the the search button. When the user clicks the download button it calls the "downloadMP3FromServer" function in MusicActivity.kt, where everything else is handled from here on out (besides python server).
+
+## Getting search parameters from an identified song and making server request
+The search parameters were pretty straightforward, as the MusicActivity.kt file in the original code actually has a class variable of "music.title". The server request was a bit trickier, as I have never really done anything like it before. I just used OkHttp and made a simple request, which sends json with only the "music.title" value of the current identified song to the url "http://10.0.2.2:5000/api/download" (local host of the machine emulating the android device) for the python server to handle the actual download.
+
+
+
+## Creating the download server
+To handle the download of music, I created a simple flask server which uses yt-dlp, a python script, to download music off of youtube. The server just uses the song name in the json request sent by the app to search youtube for the song and download, as I just wanted to keep it simple. This download is saved in a temp directory and transmitted back to the device running the app. Most of my issues in creation were handling where the file would be downloaded on the server, as I was having some issues with Windows file formats initially. I was also having some issues with the exact yt-dlp parameters to use, as youtube was not letting the script access the website until the inclusion of cookies to bypass it.
+
+## Saving to the local device
+This was kind of a hassle. As is stands, the files are only accessible via the file manager within android studio. This is for a couple reasons, as my feature is very experimental and not really a thing at this scale, so I decided it probably wasn't worth the effort of actually being able to access the file on the VM, as recent versions of android make this frankly unnecessarily complicated.
+
+If the server side download was actually successful, the file is saved locally to the app, with the "fileName" being sanitized of special characters as android does not allow them and a "file" being opened locally in the app for the download to be stored to. The main issue I was having was the actual network code, not because it was hard, but because of issues with context in Kotlin I was having. The code just copies the byteStream from the server and saves it locally.
+
+
+
