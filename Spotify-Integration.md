@@ -13,4 +13,15 @@
 
 >    After this was all done, I could now work within Spotify from Audire, albeit only within my account.
 
+## Making and editing playlists
+> In order to make playlist I first had to create a new file called ```SpotifyPlaylists.kt```. This file includes all of the functions needed to: check if there is an existing playlist, create a playlist, add a track to the playlist, and remove a track from the playlist.
+
+> Then, in ```MainActivity.kt``` I added a ```lifecycleScope.launch``` within the ```onCreate``` function that sends a request to ```doesPlaylistExist``` using the variable ```savedPlaylistId``` to check if the playlist already exists within Spotify. If it does not exist, it uses ```createPlaylist```, names the playlist ```Audire Songs```, and saves the playlistId to preferences to ensure this value would be saved even if the app were to be closed.
+
+> The function ```doesPlaylistExist``` takes in the playlistId and searches through every playlist within the Spotify account to see if any playlist within it matches the playlistId. 
+
+> ```createPlaylist``` takes in the playlistName and the boolean isPublic, then builds the playlist. Something I discovered while doing this is that if isPublic is set to false, Audire will not be able to add or remove songs from the playlist.
+
+> I then worked within ```HistoryViewModel.kt```, editing the functions ```like``` and ```unlike```. These were changed so that every time a song is liked, it calls ```addTrackToPlaylist``` and when it is unliked, it calls ```removeTrackFromPlaylist```. Something I found interesting while doing this is that Spotify cannot add or remove tracks based on the name of the song, but rather with a song uri. To get this I created the function ```getSongUri``` within ```SpotifyPlaylist.kt```. This function takes in the songName, artistName, and albumName and returns the song uri. When testing I found that if only the songName were included, it has a tendency to reuturn the uri of a different song entirely, so artistName and albumName must be included. I also found it to have issues with songs that include ```(feat. artist)``` and even singles, so before it retrieves a uri the songName is passed through the ```normalize``` function which strips it down to just the name of the song. Both ```addTrackToPlaylist``` and ```removeTrackFromPlaylist``` follow this path, the only difference between the two is that ```removeTrackFromPlaylist``` uses ```.delete()``` instead of ```.post()```.
+
 # Task 2: Take user directly to Spotify song page and not just a search for the song 
