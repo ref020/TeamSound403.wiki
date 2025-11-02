@@ -26,4 +26,4 @@
 
 # Task 2: Take user directly to Spotify song page and not just a search for the song 
 
-> Originally, Audire took the user to a Spotify search with the song name when the ```Spotify``` or ```More Songs By Artist``` buttons were pressed. To get it to take the user directly to song instead, it was as simple as changing the ```Intent.search``` to ```Intent.ACTION_VIEW``` using the trackUri instead of the song name. This takes the user directly to the song within its respective album and even begins playing the song. 
+> Originally, Audire took the user to a Spotify search with the song name when the ```Spotify``` or ```More Songs By Artist``` buttons (within ```MusicActivity.kt```) were pressed. To get it to take the user directly to song instead, it was as simple as changing the ```Intent.search``` to ```Intent.ACTION_VIEW``` using the trackUri instead of the song name. This takes the user directly to the song within its respective album and even begins playing the song. 
