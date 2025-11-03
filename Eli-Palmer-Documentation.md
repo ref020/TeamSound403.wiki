@@ -16,5 +16,23 @@ This was kind of a hassle. As is stands, the files are only accessible via the f
 
 If the server side download was actually successful, the file is saved locally to the app, with the "fileName" being sanitized of special characters as android does not allow them and a "file" being opened locally in the app for the download to be stored to. The main issue I was having was the actual network code, not because it was hard, but because of issues with context in Kotlin I was having. The code just copies the byteStream from the server and saves it locally.
 
+# Task: To create a YouTube miniplayer to be displayed once a song is recognized.
+
+## Getting the YouTube videoId from the Music class
+This was much harder than we originally anticipated, taking up the largest amount of time of anything I did this sprint. The Music class already present does not have any direct YouTube integration or URL's, so I had to find a way to get a direct YouTube link for recognized songs. This was done by using the YouTube Data api, which took a while to get integrated mainly do to how awful the google console was running on my end. In MusicActivity.kt, the url is obtained with "val url = YouTubeUrlService.getYoutubeUrl(query, apiKey)", where "query" is just a tuple of the Music class' title and artist. If a url is successfully found for the song by the api, it is then parsed to just get the videoId (for example "dQw4w9WgXcQ" from https://www.youtube.com/watch?v=dQw4w9WgXcQ) from, as the miniplayer I decided to use needs only the videoId.
+
+## Displaying the YouTube miniplayer
+This wasn't bad at all, once I found out the best way to approach it. After a lot of research, I decided on using https://github.com/PierfrancescoSoffritti/android-youtube-player, as google's official options are either extremely deprecated or needlessly complicated for what we needed.
+
+
+
+## Creating the download server
+To handle the download of music, I created a simple flask server which uses yt-dlp, a python script, to download music off of youtube. The server just uses the song name in the json request sent by the app to search youtube for the song and download, as I just wanted to keep it simple. This download is saved in a temp directory and transmitted back to the device running the app. Most of my issues in creation were handling where the file would be downloaded on the server, as I was having some issues with Windows file formats initially. I was also having some issues with the exact yt-dlp parameters to use, as youtube was not letting the script access the website until the inclusion of cookies to bypass it.
+
+## Saving to the local device
+This was kind of a hassle. As is stands, the files are only accessible via the file manager within android studio. This is for a couple reasons, as my feature is very experimental and not really a thing at this scale, so I decided it probably wasn't worth the effort of actually being able to access the file on the VM, as recent versions of android make this frankly unnecessarily complicated.
+
+If the server side download was actually successful, the file is saved locally to the app, with the "fileName" being sanitized of special characters as android does not allow them and a "file" being opened locally in the app for the download to be stored to. The main issue I was having was the actual network code, not because it was hard, but because of issues with context in Kotlin I was having. The code just copies the byteStream from the server and saves it locally.
+
 
 
