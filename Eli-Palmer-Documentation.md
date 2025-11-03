@@ -28,7 +28,7 @@ This wasn't bad at all, once I found out the best way to approach it. After a lo
 I did not technically do this. When we were originally talking about the feature, the main goal was to somehow unclutter the page displayed once a song is recognized, as the features we had added (especially the lyrics) had made it very difficult to navigate. In the process of trying to implement the tabs, I decided it was not the most practical solution as I would have to refactor large amounts of code, including my teammates code, when what was really needed was to just somehow reduce the overall space taken up by the lyrics. I chose to fix this by just implementing a nested scroll view in activity_music.xml, which was simple and effective.
 
 ## Converting the lyrics to a nested scroll view
-This was stupid simple. The only real thing of note was just getting both the "Lyrics" title and the actual lyrics to reside within the same NestedScrollView to not have lyrics overlap with the title, as previously they were separate TextViews. Besides that, no real changes to note.
+This was stupid simple. The only real thing of note was just getting both the "Lyrics" title and the actual lyrics to reside within the same NestedScrollView to not have lyrics overlap with the title, as previously they were separate TextViews. This was just done with "<androidx.core.widget.NestedScrollView".
 
 
 
