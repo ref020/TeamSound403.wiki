@@ -1,0 +1,1 @@
+For this feature all I had to do was modify the sql query to also grab the artists from the repo.
