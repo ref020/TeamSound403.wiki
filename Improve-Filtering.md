@@ -4,5 +4,7 @@ First, for the ui i created several copies of the filter dropdown in the agment_
 
 For selection/deselection of itemss, I changed the filter string in historyViewModel to a nested list with the first item of each nested list being the filter type and the second being the choice.
 
+Using this new filter choice list, on the click of an item, the filter dropdown text is set to the items inn the list so that the user may see what filters are active
+
 To fix filters disappearing when song is liked I tried rerunning filterSortSearch, but it did not work, it seems the like/unlike may restart the historyViewModel
 
