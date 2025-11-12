@@ -30,6 +30,10 @@ I did not technically do this. When we were originally talking about the feature
 ## Converting the lyrics to a nested scroll view
 This was stupid simple. The only real thing of note was just getting both the "Lyrics" title and the actual lyrics to reside within the same NestedScrollView to not have lyrics overlap with the title, as previously they were separate TextViews. This was just done with "<androidx.core.widget.NestedScrollView".
 
+# Task: To edit some of the MusicActivity UI to better align and add a background effect for the lyrics.
+This was intentionally small in scope do to it being our third sprint and only having a week amidst finals. Originally I was planning on maybe adding more color themes to the app, but that is actually somewhat out of the reasonable scope for this sprint as the way it's done in the app already only applies for light/dark/system themes (specific colors are not an option at all with the Android API being used). 
+The most significant thing is probably the drawable box_background.xml I made to be used as the background for the lyrics, which just used the "android:shape="rectangle"". I also decided to use colors that somewhat matched the dark blue theme we already have, with the "#7EA2C2" being a light blue (the background) and "#4c5e8b" being a dark blue (the border) matching the exact hex of some of the buttons. As far as the lyrics go, I also added a larger "buffer" area between it and the miniplayer for spacing purposes.
+Besides that, the other changes were all just trying to match the alignments on some of the features we made, that usually being just adding an 8dp left and right margin to each. 
 
 
 
