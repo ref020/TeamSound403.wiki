@@ -1,0 +1,1 @@
+For this feature, in the historyViewModel, in the function to add an item to the list, I used the song name to search for the song and if found any copies are deleted. After that the function runs as normal.
